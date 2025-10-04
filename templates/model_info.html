@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Model Information - CancerNet</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            max-width: 900px; 
+            margin: 0 auto; 
+            padding: 20px; 
+            background-color: #f8f9fa;
+        }
+        .container {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            color: #007bff;
+            margin-bottom: 30px;
+        }
+        .info-card {
+            background: #f8f9fa;
+            border-left: 4px solid #007bff;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .metric {
+            display: flex;
+            justify-content: space-between;
+            margin: 10px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+        }
+        .btn {
+            background: #007bff;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            display: inline-block;
+            margin: 10px 5px;
+            cursor: pointer;
+        }
+        .btn:hover { background: #0056b3; }
+        .architecture {
+            font-family: monospace;
+            background: #f1f1f1;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧠 CancerNet Model Information</h1>
+            <p>Breast Cancer Classification AI Model</p>
+        </div>
+
+        <div class="info-card">
+            <h3>📊 Model Performance</h3>
+            <div class="metric">
+                <span><strong>Training Accuracy:</strong></span>
+                <span>86.72%</span>
+            </div>
+            <div class="metric">
+                <span><strong>Validation Accuracy:</strong></span>
+                <span>86.03%</span>
+            </div>
+            <div class="metric">
+                <span><strong>Model Type:</strong></span>
+                <span>Convolutional Neural Network (CNN)</span>
+            </div>
+            <div class="metric">
+                <span><strong>Architecture:</strong></span>
+                <span>CancerNet with Separable Convolutions</span>
+            </div>
+        </div>
+
+        <div class="info-card">
+            <h3>🔬 Model Details</h3>
+            <div class="metric">
+                <span><strong>Input Size:</strong></span>
+                <span>50×50×3 pixels (RGB)</span>
+            </div>
+            <div class="metric">
+                <span><strong>Output:</strong></span>
+                <span>Binary Classification (Benign vs Malignant)</span>
+            </div>
+            <div class="metric">
+                <span><strong>Training Images:</strong></span>
+                <span>277,524 histopathology patches</span>
+            </div>
+            <div class="metric">
+                <span><strong>Dataset:</strong></span>
+                <span>IDC Breast Histopathology Images</span>
+            </div>
+        </div>
+
+        <div class="info-card">
+            <h3>🏗️ Model Architecture</h3>
+            <div class="architecture">
+Input Layer (50×50×3)
+    ↓
+Batch Normalization
+    ↓
+SeparableConv2D (32) + BatchNorm + MaxPool + Dropout
+    ↓
+SeparableConv2D (64) + BatchNorm + MaxPool + Dropout
+    ↓
+SeparableConv2D (128) + BatchNorm + MaxPool + Dropout
+    ↓
+SeparableConv2D (256) + BatchNorm + GlobalAvgPool
+    ↓
+Dense (512) + BatchNorm + Dropout
+    ↓
+Dense (256) + BatchNorm + Dropout
+    ↓
+Dense (1) + Sigmoid → Binary Output
+            </div>
+        </div>
+
+        <div class="info-card">
+            <h3>📈 Training Configuration</h3>
+            <div class="metric">
+                <span><strong>Epochs:</strong></span>
+                <span>10-15 (with early stopping)</span>
+            </div>
+            <div class="metric">
+                <span><strong>Batch Size:</strong></span>
+                <span>32</span>
+            </div>
+            <div class="metric">
+                <span><strong>Optimizer:</strong></span>
+                <span>Adam (lr=0.001)</span>
+            </div>
+            <div class="metric">
+                <span><strong>Loss Function:</strong></span>
+                <span>Binary Cross-entropy</span>
+            </div>
+        </div>
+
+        <div class="info-card">
+            <h3>⚠️ Medical Disclaimer</h3>
+            <p style="color: #dc3545; font-weight: bold;">
+                This AI model is designed for educational and research purposes only. 
+                It should NOT be used for actual medical diagnosis or treatment decisions. 
+                Always consult qualified healthcare professionals for medical advice.
+            </p>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px;">
+            <a href="/" class="btn">🏠 Back to Home</a>
+            <a href="/analyze" class="btn">📊 Analyze Image</a>
+            <a href="/train" class="btn">🧠 Train Model</a>
+        </div>
+    </div>
+</body>
+</html>
